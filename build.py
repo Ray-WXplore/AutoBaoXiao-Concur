@@ -9,7 +9,7 @@ from windows_guide import render
 
 ROOT = Path(__file__).resolve().parent
 SKILL = ROOT / "skills/auto-baoxiao"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 WINDOWS_GUIDE = "Windows手机连接指南.html"
 NOTICE = "assets/disclaimer.txt"
 NOTICE_NAME = "00-免责声明.txt"
