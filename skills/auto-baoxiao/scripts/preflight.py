@@ -17,10 +17,11 @@ Get-PnpDevice -PresentOnly -ErrorAction Stop | Where-Object {
     $_.Class -in @('USB','WPD','AndroidUsbDeviceClass','AndroidDevice')
 } | ForEach-Object {
     if ($_.FriendlyName -match '\biPhone\b') { 'iphone' }
+    if ($_.FriendlyName -match '\bHarmonyOS\b') { 'harmonyos' }
     if ($_.FriendlyName -match '\bAndroid\b') { 'android' }
 }
 """
-PHONE_TYPES = ('android', 'iphone', 'other', 'none', 'unknown')
+PHONE_TYPES = ('android', 'iphone', 'harmonyos', 'other', 'none', 'unknown')
 METHODS = {'file': '指定文件', 'mail': '指定邮箱', 'web': '获准网页', 'phone': '已测手机窗口'}
 FALLBACK = '先查已获准的文件、邮箱或网页。手机独有的材料集中请本人导出。'
 
@@ -49,9 +50,9 @@ def probe(system):
     except (OSError, subprocess.SubprocessError):
         return set(), '检测受限'
     if system == 'windows':
-        hints = set(data.decode('ascii', errors='replace').splitlines()) & {'android', 'iphone', 'phone-link'}
+        hints = set(data.decode('ascii', errors='replace').splitlines()) & {'android', 'iphone', 'harmonyos', 'phone-link'}
     else:
-        hints = set(re.findall(r'(?im)^\s*(iphone|android)\b[^\n]*:\s*$', data.decode('utf-8', 'replace').lower()))
+        hints = set(re.findall(r'(?im)^\s*(iphone|android|harmonyos)\b[^\n]*:\s*$', data.decode('utf-8', 'replace').lower()))
     return hints, '仅供核实，未配对'
 
 
@@ -61,6 +62,8 @@ def recommend(system, phone, link='unknown'):
     if phone == 'unknown':
         return ['需要手机时确认手机类型和型号']
     if system == 'windows':
+        if phone == 'harmonyos':
+            return ['华为 Windows 电脑先查多屏协同适配表', '其他电脑优先传指定文件或使用获准邮箱']
         if phone == 'iphone':
             return ['GlideX 镜像与电脑控制（需蓝牙和辅助触控）']
         if phone == 'android':
@@ -99,7 +102,7 @@ def split_tasks(items, available):
 
 
 def plan(system, phone, hints, link, desktop, test, channels, items):
-    detected = sorted(hints & {'android', 'iphone'})
+    detected = sorted(hints & {'android', 'iphone', 'harmonyos'})
     source = '用户或客户端已指定'
     if phone == 'unknown':
         source = '未知'
