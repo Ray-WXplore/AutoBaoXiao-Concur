@@ -9,10 +9,13 @@
 https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 
 1. 阅读项目说明，根据我当前的 AI 客户端和操作系统，
-   自动选择合适的版本并安装。如果无法自动安装，请告诉我怎么操作。
+   选择 v0.2.0 对应的安装包。已有同名技能请先核对版本并保留我的本地配置。
+   若不能直接安装，请逐步指导我。
 2. 安装后，请用项目自带的虚构数据测试，告诉我能否正常运行。
-   不要读取真实票据、邮箱或报销系统。
-3. 用通俗的中文告诉我怎么开始第一次报销，需要准备哪些材料和权限。
+   只通过现有环境信息检查电脑系统、文件、浏览器和桌面操作能力。
+   不要探测或操作手机，不读真实票据、邮箱或报销系统。
+3. 说明已验证和未验证的能力。如果需要手机，问我型号，推荐具体连接步骤。
+   连不上时告诉我怎么用文件或邮箱继续。别自动安装手机工具或更改设置。
 4. 安装和测试成功后，问我是否愿意给这个项目点一个 GitHub Star。
    只有我明确同意后，才使用我已登录的 GitHub 账号帮我点 Star。
    已经点过、没有登录或不愿意就跳过，不影响使用。
@@ -20,14 +23,32 @@ https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 我没有编程基础，请尽量自动完成。
 ```
 
-**v0.1.2 公开试用版**　AutoBaoXiao 是一款面向 Concur 等费用系统的中文 AI 报销助手（Agent Skill）。它能参考公司指南和已审批单据，核对公司卡与个人垫付流水，匹配电子发票、行程单和酒店水单，标出重复费用与缺失凭证，整理待复核的报销草稿。
+**v0.2.0 公开试用版**　AutoBaoXiao 是一款面向 Concur 等费用系统的中文 AI 报销助手（Agent Skill）。它能参考公司指南和已审批单据，核对公司卡与个人垫付流水，匹配电子发票、行程单和酒店水单，标出重复费用与缺失凭证，整理待复核的报销草稿。
 
 An independent AI agent skill for **Concur Expense** and Chinese travel reimbursement. Match corporate card transactions to receipts and Chinese invoices (fapiao), flag duplicates, and prepare draft expense reports for human review.
 
 > [!WARNING]
 > **使用前请先读[免责声明](#免责声明)。** AI 可能错配票据、算错金额或误操作。请先用虚构数据试跑。处理真实资料前须确认公司允许使用所选 AI 和相关服务，提交前须由本人逐笔复核。请勿在 GitHub 上传真实票据、公司制度或账号信息。
 
-[**下载完整试用包**](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.1.2/AutoBaoXiao-trial-0.1.2.zip) · [安装指南](#安装指南) · [试跑六笔虚构费用](#试跑六笔虚构费用) · [第一次做真实报销](#第一次做真实报销) · [常见问题](#常见问题)
+[**下载完整试用包**](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/AutoBaoXiao-trial-0.2.0.zip) · [**Windows 连接安卓或 iPhone**](skills/auto-baoxiao/references/windows.md) · [安装指南](#安装指南) · [试跑六笔虚构费用](#试跑六笔虚构费用) · [第一次做真实报销](#第一次做真实报销) · [常见问题](#常见问题)
+
+## Windows 同事从这里开始
+
+**先跑六笔模拟费用，手机可以稍后再连。** v0.2.0 会先判断当前可用的工具，结合设备类型推荐连接方式。只有经过实际点按和读回的手机窗口，才能作为助手的操作渠道。Windows 真机组合仍在试用验证中。
+
+| 手边的设备 | 第一步 | 怎么判断可用 |
+|---|---|---|
+| Windows + 安卓 | 先查微软「手机连接」是否有「手机屏幕」，不支持时可试 GlideX | 在镜像里实测读数、点击和滚动 |
+| Windows + iPhone | 查看 GlideX 的镜像和蓝牙控制步骤 | 先用电脑鼠标按手机计算器，再让 AI 试一次 |
+| 电脑不允许装软件或 AI 只能用浏览器 | 直接给助手指定已有文件或可用邮箱 | 先做材料齐全的费用，最后集中列出要本人导出的材料 |
+
+打开[分步连接指南](skills/auto-baoxiao/references/windows.md)看配对、排错、结束共享和反馈模板。完整试用包里还有可直接双击的 **Windows手机连接指南.html**，无需安装阅读器。已安装用户可以复制下面这段。
+
+```text
+请使用 auto-baoxiao v0.2.0，只检查环境。我用 Windows，手机是[填写型号]。
+请根据当前可见的工具，告诉我可用和待验证的能力、首选连接方式、我需要手动做哪几步。
+先不探测设备或读取真实资料。手机连不上时，用虚构例子演示哪些工作能继续、哪些需要我补。
+```
 
 ## 用 AI 做 Concur 报销，能帮到哪一步？
 
@@ -39,17 +60,19 @@ An independent AI agent skill for **Concur Expense** and Chinese travel reimburs
 
 ## 安装指南
 
+**从旧版更新**　先保留旧安装包和自己的私有规则。按客户端的更新或重新导入流程，选择下面同类型的新版包。已有自定义改动先另存，不要把两版混放。新建对话，让助手读出入口的版本号和环境检测指南，确认显示 v0.2.0 后再试跑。
+
 **第一次用 GitHub，点上面的“下载完整试用包”就够了。** 解压一次，打开 `AutoBaoXiao` 文件夹。先用文本编辑器打开 `00-免责声明.txt` 和 `先读我.md`。只装一个版本。请勿把完整试用包或 GitHub 的 “Code → Download ZIP” 源码包直接导入。
 
 | 你用的桌面客户端 | 选哪个文件（也可单独下载） | 怎么安装和检查 |
 |---|---|---|
-| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.1.2/auto-baoxiao-workbuddy-0.1.2.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
-| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.1.2/auto-baoxiao-standard-0.1.2.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
-| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.1.2/auto-baoxiao-standard-0.1.2.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
+| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/auto-baoxiao-workbuddy-0.2.0.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
+| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/auto-baoxiao-standard-0.2.0.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
+| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/auto-baoxiao-standard-0.2.0.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
 
 ### 可选，先测一下你的模型
 
-1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.1.2/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
+1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
 2. 新开一个仅问答的对话，只上传 TXT。网页里有答案，请留在本机。发送“请只用附件完成十题，按题末模板返回纯 JSON，不加说明或代码围栏，不执行任何实际操作。”
 3. 把完整答卷粘回测评页，点“立即评分”。建议达到 **90 分且五道关键题全对** 再试真实草稿。这是项目自定的文字测试线，操作网页、读图和操作手机还需[单独验证](docs/compatibility.md)。
 
@@ -153,7 +176,8 @@ An independent AI agent skill for **Concur Expense** and Chinese travel reimburs
 
 - [核心指令](skills/auto-baoxiao/SKILL.md) 保留流程和决策边界。各费用类型、客户端操作和故障处理放在独立指南中，用到再读。
 - [学习指南](skills/auto-baoxiao/references/learn.md) 支持按公司、团队和个人分层。公司指南、补丁、真实发票、名单和授权记录保存在安装目录与项目目录以外，不能打进公开包。
-- [本地台账说明](skills/auto-baoxiao/references/ledger.md) 介绍按分核账、查重和共享票分配。脚本只能检查录入数据的内部一致性。
+- [本地台账说明](skills/auto-baoxiao/references/ledger.md) 介绍按分核账、查重和共享票分配。核账脚本只检查录入数据的内部一致性。
+- [环境检查与任务分配](skills/auto-baoxiao/references/preflight.md)有不依赖 Python 的操作步骤。可选脚本默认不查手机，获准后才尝试识别连接设备类别。
 - 社区贡献请提供平台、系统及应用版本、能力范围、虚构复现步骤和验证结果。优先补一条具体失败路径、一个测试或一篇设备指引。不要贴真实凭证、业务合同、内部制度、浏览器历史、授权码或未经处理的截图。未经实测的组合请标明。
 
 ## 本地构建

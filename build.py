@@ -5,13 +5,16 @@ import re
 import zipfile
 from pathlib import Path
 
+from windows_guide import render
+
 ROOT = Path(__file__).resolve().parent
 SKILL = ROOT / "skills/auto-baoxiao"
-VERSION = "0.1.2"
+VERSION = "0.2.0"
+WINDOWS_GUIDE = "Windows手机连接指南.html"
 NOTICE = "assets/disclaimer.txt"
 NOTICE_NAME = "00-免责声明.txt"
-GUIDES = "evidence learn ledger meals mobile rides session stay system tickets".split()
-FILES = ["SKILL.md", NOTICE, "scripts/audit.py", "agents/openai.yaml",
+GUIDES = "evidence learn ledger meals mobile preflight rides session stay system tickets windows".split()
+FILES = ["SKILL.md", NOTICE, "scripts/audit.py", "scripts/preflight.py", "agents/openai.yaml",
          "assets/demo.json", "assets/blank.json", "assets/profile.json", "assets/resume.md"]
 FILES += ["references/" + i + ".md" for i in GUIDES]
 WB = f"""display_name: AutoBaoXiao 报销助手
@@ -100,14 +103,15 @@ def kit(destination):
     intro = ROOT / "docs" / "start.md"
     if intro.is_symlink() or not intro.resolve().is_relative_to(ROOT):
         raise ValueError("不接受说明文件链接")
+    guide = render(payload()["references/windows.md"]).encode("utf-8")
     with zipfile.ZipFile(output, "w") as archive:
-        labels = {notice: NOTICE_NAME, intro: "先读我.md"}
-        for path in [notice, intro] + artifacts:
-            name = labels.get(path, path.name)
+        entries = {NOTICE_NAME: notice.read_bytes(), "先读我.md": intro.read_bytes(), WINDOWS_GUIDE: guide}
+        entries.update({path.name: path.read_bytes() for path in artifacts})
+        for name, data in entries.items():
             f = zipfile.ZipInfo("AutoBaoXiao/" + name)
             f.create_system = 3
             f.external_attr = 0o100644 << 16
-            archive.writestr(f, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+            archive.writestr(f, data, compress_type=zipfile.ZIP_DEFLATED)
     return artifacts + [output]
 
 
