@@ -1,10 +1,12 @@
 # AutoBaoXiao · Concur 差旅报销助手
 
-**v0.2.0**　用 AI 核对流水、匹配发票和行程单、整理报销草稿。先试虚构数据，无需连接手机或登录公司系统。
+**明天报销就超期了。今天手头所有的工作，都得给几个月前的一顿外卖让路。**
+
+我做了 AutoBaoXiao 这个 AI 报销 Skill，让 AI 参考公司指南和以前批过的单子，帮我找发票、对流水、填 Concur 草稿。碰上要我刷脸的，先放一边，接着办下一笔。
 
 ## 复制给你的 AI 助手
 
-点文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。
+**v0.2.0**　点下方文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。先用虚构数据试跑，无需连手机或登录公司系统。
 
 ```text
 请帮我安装并试跑 AutoBaoXiao v0.2.0。
@@ -21,6 +23,20 @@ https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 **AI 打不开链接？** [下载完整试用包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/AutoBaoXiao-trial-0.2.0.zip)，解压后先看 `先读我.md`。WorkBuddy 导入里面的 `workbuddy` 压缩包，Codex 和千问办公用 `standard` 包。[分步安装](docs/usage.md#安装指南)
 
 **试跑成功的标志**　AI 能读出 6 笔费用，拟申请 **701.25 元**，另有 41 元待核。[核对答案](docs/usage.md#试跑六笔虚构费用)
+
+## 商家没联系上，美团倒是联系上了我
+
+有笔七十多块的外卖一直开不出发票。我授权 AI 去找美团客服补开。后来客服给我打电话，小心翼翼地问，店家实在联系不上了，给我退钱行不行？
+
+我当时就乐了，赶紧回去问 AI，**我就让你要张发票，你到底跟人家说啥了？**
+
+最后，发票还是少一张，美团余额倒是多了一笔。可当初刷的是公司卡，卡上没收到退款。我们把这笔从报销草稿里移了出来，保留原始流水，我自己处理还款。
+
+## 还有哪些事可以交给 AI？
+
+- **外卖花了两百多，发票怎么只有几块钱？** 另一次，拿到的票只开了配送费。让 AI 对照[点餐明细](skills/auto-baoxiao/references/meals.md)，算出还缺多少餐费没开票。
+- **一张滴滴发票，Concur 里却有好几笔。** 让 AI 按[行程单](skills/auto-baoxiao/references/rides.md)逐笔匹配，看看哪趟漏了、哪趟已经报过。
+- **上次住酒店，财务让我补了个什么来着？** 让 AI 翻翻已审批的旧单，对照现行指南，列清[发票、水单和预订记录](skills/auto-baoxiao/references/stay.md)还缺哪样。
 
 ## Windows 怎么连手机？
 
