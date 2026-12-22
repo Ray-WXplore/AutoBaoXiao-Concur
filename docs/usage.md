@@ -12,19 +12,19 @@
 
 ## 安装指南
 
-**从旧版更新**　先保留旧安装包和自己的私有规则。按客户端的更新或重新导入流程，选择下面同类型的新版包。已有自定义改动先另存，不要把两版混放。新建对话，让助手读出入口的版本号和环境检测指南，确认显示 v0.2.0 后再试跑。
+**从旧版更新**　先保留旧安装包和自己的私有规则。按客户端的更新或重新导入流程，选择下面同类型的新版包。已有自定义改动先另存，不要把两版混放。新建对话，让助手读出入口的版本号和环境检测指南，确认显示 v0.2.1 后再试跑。
 
 **第一次用 GitHub，点上面的“下载完整试用包”就够了。** 解压一次，打开 `AutoBaoXiao` 文件夹。先用文本编辑器打开 `00-免责声明.txt` 和 `先读我.md`。只装一个版本。请勿把完整试用包或 GitHub 的 “Code → Download ZIP” 源码包直接导入。
 
 | 你用的桌面客户端 | 选哪个文件（也可单独下载） | 怎么安装和检查 |
 |---|---|---|
-| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/auto-baoxiao-workbuddy-0.2.0.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
-| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/auto-baoxiao-standard-0.2.0.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
-| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/auto-baoxiao-standard-0.2.0.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
+| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/auto-baoxiao-workbuddy-0.2.1.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
+| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/auto-baoxiao-standard-0.2.1.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
+| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/auto-baoxiao-standard-0.2.1.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
 
 ### 可选，先测一下你的模型
 
-1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
+1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
 2. 新开一个仅问答的对话，只上传 TXT。网页里有答案，请留在本机。发送“请只用附件完成十题，按题末模板返回纯 JSON，不加说明或代码围栏，不执行任何实际操作。”
 3. 把完整答卷粘回测评页，点“立即评分”。建议达到 **90 分且五道关键题全对** 再试真实草稿。这是项目自定的文字测试线，操作网页、读图和操作手机还需[单独验证](compatibility.md)。
 
@@ -57,14 +57,15 @@
 
 **首次接触真实资料前，助手应先提示风险。** 确认单位允许使用所选工具和资料，且你会逐笔复核。若助手未提示，请先暂停，检查版本和权限。提示依赖客户端和模型执行，不能代替访问控制。
 
-先在公司允许的环境里准备好**本次流水、发票和订单明细**。如果可以，另备适用的报销指南，以及本人近期已审批的同类费用样本。暂时没有旧单也能先整理。先保留原件，只开放本次需要的文件或页面。
+先在公司允许的环境里准备好**本次流水、发票和订单明细**。如果可以，另备适用的报销指南，以及本人近期同类已批单和会计或审计退回记录。暂时没有旧单也能先整理。先保留原件，只开放本次需要的文件或页面。
 
 以下四段可以分次复制。请先替换方括号，**看完上一步的结果再发下一段**。只想拿到对账清单的用户做到第 2 步即可。
 
 ### 1. 让助手了解你公司的填法
 
 ```text
-使用 auto-baoxiao，只读我指定的[制度文件]和[本人已批同类单据]，每类先看两三笔。
+使用 auto-baoxiao，只读我指定的[制度文件]和[本人同类已批单及退回记录]，每类先看两三笔。
+优先看会计或审计退回的原因，逐次对照修改和重审结果，列出本次要检查的字段和附件。看不到改法就标待核。
 按费用类型列出必填字段、票据选项、拆分方式、附件和审批角色。分别标明现行规定、历史惯例和待确认项，给出依据。
 如有冲突请提示我。先在对话里汇总，不改系统，不发送消息。
 ```
