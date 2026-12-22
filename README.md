@@ -2,17 +2,17 @@
 
 **明天报销就超期了。今天手头所有的工作，都得给几个月前的一顿外卖让路。**
 
-我做了 AutoBaoXiao 这个 AI 报销 Skill，让 AI 参考公司指南和以前批过的单子，帮我找发票、对流水、填 Concur 草稿。碰上要我刷脸的，先放一边，接着办下一笔。
+我做了 AutoBaoXiao 这个 AI 报销 Skill，让 AI 参考公司指南和已批单，尤其看看以前[为什么被退回、后来怎么改](skills/auto-baoxiao/references/learn.md)，再帮我找发票、对流水、填 Concur 草稿。碰上要我刷脸的，先放一边，接着办下一笔。
 
 ## 复制给你的 AI 助手
 
-**v0.2.0**　点下方文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。先用虚构数据试跑，无需连手机或登录公司系统。
+**v0.2.1**　点下方文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。先用虚构数据试跑，无需连手机或登录公司系统。
 
 ```text
-请帮我安装并试跑 AutoBaoXiao v0.2.0。
+请帮我安装并试跑 AutoBaoXiao v0.2.1。
 https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 
-从该仓库的 v0.2.0 发布页下载适合当前客户端的安装包，保留旧配置。
+从该仓库的 v0.2.1 发布页下载适合当前客户端的安装包，保留旧配置。
 用随包六笔虚构费用核账，告诉我结果和下一步。不要读取真实资料。
 若下载或安装受阻，先用“餐费 68 元，自费 8 元，缺订单明细”演示，
 明确说明未完成哪一步，再给我最短的手动步骤。
@@ -20,7 +20,7 @@ https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 安装和试跑成功后问我是否愿意点 Star，仅在我明确同意且已登录时操作。
 ```
 
-**AI 打不开链接？** [下载完整试用包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.0/AutoBaoXiao-trial-0.2.0.zip)，解压后先看 `先读我.md`。WorkBuddy 导入里面的 `workbuddy` 压缩包，Codex 和千问办公用 `standard` 包。[分步安装](docs/usage.md#安装指南)
+**AI 打不开链接？** [下载完整试用包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/AutoBaoXiao-trial-0.2.1.zip)，解压后先看 `先读我.md`。WorkBuddy 导入里面的 `workbuddy` 压缩包，Codex 和千问办公用 `standard` 包。[分步安装](docs/usage.md#安装指南)
 
 **试跑成功的标志**　AI 能读出 6 笔费用，拟申请 **701.25 元**，另有 41 元待核。[核对答案](docs/usage.md#试跑六笔虚构费用)
 
