@@ -1,25 +1,25 @@
 # AutoBaoXiao · 中文差旅报销助手
 
-**v0.1.0 公开试用版**　把这个 Skill 装进你常用的 AI 助手，让它帮你对流水、找缺票、整理报销草稿。比如一份外卖分开开了餐费和配送费两张票，助手会把两张票合起来核对，再告诉你还缺不缺点餐明细。
+**v0.1.1 公开试用版**　把这个 Skill 装进你常用的 AI 助手，让它帮你对流水、找缺票、整理报销草稿。比如一份外卖分开开了餐费和配送费两张票，助手会把两张票合起来核对，再告诉你还缺不缺点餐明细。
 
 > [!WARNING]
 > **使用前请先读[免责声明](#免责声明)。** AI 可能错配票据、算错金额或误操作。请先用虚构数据试跑。处理真实资料前须确认公司允许使用所选 AI 和相关服务，提交前须由本人逐笔复核。请勿在 GitHub 上传真实票据、公司制度或账号信息。
 
-[**下载完整试用包**](https://github.com/chenruibai97-star/AutoBaoXiao/releases/download/v0.1.0/AutoBaoXiao-trial-0.1.0.zip) · [安装指南](#安装指南) · [试跑六笔虚构费用](#试跑六笔虚构费用) · [第一次做真实报销](#第一次做真实报销) · [常见问题](#常见问题)
+[**下载完整试用包**](https://github.com/Ray-WXplore/AutoBaoXiao/releases/download/v0.1.1/AutoBaoXiao-trial-0.1.1.zip) · [安装指南](#安装指南) · [试跑六笔虚构费用](#试跑六笔虚构费用) · [第一次做真实报销](#第一次做真实报销) · [常见问题](#常见问题)
 
 ## 安装指南
 
-**第一次用 GitHub，点上面的“下载完整试用包”就够了。** 解压一次，打开 `AutoBaoXiao` 文件夹。可以用文本编辑器看 `先读我.md`，或直接照下表操作。只装一个版本。请勿把完整试用包或 GitHub 的 “Code → Download ZIP” 源码包直接导入。
+**第一次用 GitHub，点上面的“下载完整试用包”就够了。** 解压一次，打开 `AutoBaoXiao` 文件夹。先用文本编辑器打开 `00-免责声明.txt` 和 `先读我.md`。只装一个版本。请勿把完整试用包或 GitHub 的 “Code → Download ZIP” 源码包直接导入。
 
 | 你用的桌面客户端 | 选哪个文件（也可单独下载） | 怎么安装和检查 |
 |---|---|---|
-| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/chenruibai97-star/AutoBaoXiao/releases/download/v0.1.0/auto-baoxiao-workbuddy-0.1.0.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
-| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/chenruibai97-star/AutoBaoXiao/releases/download/v0.1.0/auto-baoxiao-standard-0.1.0.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
-| Codex | [同一个标准包](https://github.com/chenruibai97-star/AutoBaoXiao/releases/download/v0.1.0/auto-baoxiao-standard-0.1.0.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
+| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao/releases/download/v0.1.1/auto-baoxiao-workbuddy-0.1.1.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
+| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao/releases/download/v0.1.1/auto-baoxiao-standard-0.1.1.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
+| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao/releases/download/v0.1.1/auto-baoxiao-standard-0.1.1.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
 
 ### 可选，先测一下你的模型
 
-1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/chenruibai97-star/AutoBaoXiao/releases/download/v0.1.0/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
+1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao/releases/download/v0.1.1/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
 2. 新开一个仅问答的对话，只上传 TXT。网页里有答案，请留在本机。发送“请只用附件完成十题，按题末模板返回纯 JSON，不加说明或代码围栏，不执行任何实际操作。”
 3. 把完整答卷粘回测评页，点“立即评分”。建议达到 **90 分且五道关键题全对** 再试真实草稿。这是项目自定的文字测试线，操作网页、读图和操作手机还需[单独验证](docs/compatibility.md)。
 
@@ -49,6 +49,8 @@
 </details>
 
 ## 第一次做真实报销
+
+**首次接触真实资料前，助手应先提示风险。** 确认单位允许使用所选工具和资料，且你会逐笔复核。若助手未提示，请先暂停，检查版本和权限。提示依赖客户端和模型执行，不能代替访问控制。
 
 先在公司允许的环境里准备好**本次流水、发票和订单明细**。如果可以，另备适用的报销指南，以及本人近期已审批的同类费用样本。暂时没有旧单也能先整理。先保留原件，只开放本次需要的文件或页面。
 
@@ -99,6 +101,8 @@
 ```
 
 ## 常见问题
+
+**在安卓手机上收到转发包，怎么读声明？** 用文件管理器查看 ZIP，完整试用包内有 `00-免责声明.txt`。单独收到安装包时，在 `auto-baoxiao` 下找 `assets/disclaimer.txt`（标准包）或 `templates/disclaimer.txt`（WorkBuddy）。这些是 UTF-8 文本，可离线阅读。请保留原 ZIP，按上表在支持的客户端安装。本项目没有安卓 APK。
 
 **找不到技能，或助手读不到示例？** 检查是否装对内层包、启用了技能并新开对话。完整目录应有 `SKILL.md` 和配套文件。WorkBuddy 示例在 `templates/demo.json`，标准包在 `assets/demo.json`。只有问答权限时可以做文字题，但可能读不到技能文件。
 
