@@ -1,0 +1,19 @@
+{
+  "version": 1, "currency": "CNY",
+  "baseline": {"count": 6, "net": 75625},
+  "prior_sources": ["PAST-RIDE"],
+  "documents": [
+    {"id":"V-RIDE", "total": 15325, "used": 2000},
+    {"id":"V-FOOD", "total": 8900, "used": 0},
+    {"id":"V-DELIVERY", "total": 400, "used": 0},
+    {"id":"V-INN", "total": 50100, "used": 0}
+  ],
+  "rows": [
+    {"id":"A","source":"RIDE-1","payer":"card","net":6000,"claim":6000,"personal":0,"state":"verified","alloc":{"V-RIDE":6000},"evidence":"模拟行程表第 2 行","readback":{"line":"SIM/1","claim":6000,"docs":["V-RIDE"],"fields":true,"attachments":true}},
+    {"id":"B","source":"RIDE-2","payer":"card","net":7325,"claim":7325,"personal":0,"state":"ready","alloc":{"V-RIDE":7325},"evidence":"模拟行程表第 3 行"},
+    {"id":"C","source":"DINNER-1","payer":"employee","net":9300,"claim":9300,"personal":0,"state":"ready","alloc":{"V-FOOD":8900,"V-DELIVERY":400},"evidence":"模拟点餐明细及拆票"},
+    {"id":"D","source":"INN-1","payer":"card","net":50100,"claim":47500,"personal":2600,"state":"ready","alloc":{"V-INN":47500},"items":[30200,19900],"note":"虚构个人消费 2600 分不申请","evidence":"模拟水单、住宿票与确认单"},
+    {"id":"E","source":"MEAL-2","payer":"unknown","net":4100,"claim":0,"personal":0,"state":"pending","alloc":{},"note":"缺原始订单，核对付款人"},
+    {"id":"F","source":"RETURN-1","payer":"card","net":-1200,"claim":0,"personal":0,"state":"excluded","alloc":{},"note":"模拟已核退款，原报告已按净额结算，留痕避免重复冲减"}
+  ]
+}
