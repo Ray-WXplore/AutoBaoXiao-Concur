@@ -1,5 +1,9 @@
 # AutoBaoXiao · 第一次试用
 
+**请先阅读同目录下的 00-免责声明.txt。** 安卓手机可用文件管理器解压后用文本阅读器打开。单独收到技能 ZIP 时，标准包的声明在 auto-baoxiao/assets/disclaimer.txt，WorkBuddy 在 auto-baoxiao/templates/disclaimer.txt。请保留原 ZIP 用于导入。本项目没有安卓 APK。
+
+AI 可能错配票据或误操作，所用服务可能上传或留存资料。首次处理真实资料前，请确认单位允许、你有权限且会逐笔复核。若助手未提示，请先检查版本和权限。未经确认请只用虚构示例。
+
 这是一份通用内测包，不含任何公司的制度或私人票据。先用虚构情境验证，实际使用时请遵守公司的信息处理要求。
 
 ## 第一步，测一测你平时用的模型
@@ -14,7 +18,7 @@
 
 - **腾讯 WorkBuddy**　从“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”选择文件名含 workbuddy 的内层 ZIP。见 [官方技能说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。先试默认 Auto。导入后做本地示例时需允许技能读取自身文件，不能停在仅问答模式。
 - **千问办公**　解压文件名含 standard 的内层 ZIP。按 [官方说明](https://docs.qwenwork.cn/features/skills) 在“扩展 → 技能 → 安装技能”导入入口和配套文件，或将整份 auto-baoxiao 文件夹放入本机技能目录。先试标准档。
-- **Codex**　将标准包解压后的 auto-baoxiao 目录放入本人的技能目录，默认是 ~/.codex/skills/。如已有同名技能，先检查版本。
+- **Codex**　将标准包解压后的 auto-baoxiao 目录放入本人的技能目录，默认是 ~/.agents/skills/。如已有同名技能，先检查版本。
 
 ## 第三步，验证技能真的能用
 
