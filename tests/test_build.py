@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -15,8 +16,10 @@ class BundleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             a, b, html, bundle = build.kit(Path(d))
             with zipfile.ZipFile(bundle) as z:
-                self.assertEqual(set(z.namelist()), {"AutoBaoXiao/" + n for n in (a.name, b.name, html.name, "先读我.md", build.NOTICE_NAME)})
+                self.assertEqual(set(z.namelist()), {"AutoBaoXiao/" + n for n in (a.name, b.name, html.name, "先读我.md", build.NOTICE_NAME, build.WINDOWS_GUIDE)})
                 self.assertIsNone(z.testzip())
+                self.assertEqual(z.read("AutoBaoXiao/" + build.WINDOWS_GUIDE).decode(),
+                                 build.render(build.payload()["references/windows.md"]))
                 for item in (a, b, html):
                     self.assertEqual(z.read("AutoBaoXiao/" + item.name), item.read_bytes())
             self.assertNotIn("__ABX_", html.read_text(encoding="utf8"))
@@ -56,8 +59,14 @@ class BundleTest(unittest.TestCase):
                     z.extractall(dest)
                 cwd = dest / "auto-baoxiao"
                 example = "templates/demo.json" if wb else "assets/demo.json"
-                tested = subprocess.check_output([sys.executable, "-B", "scripts/audit.py", example], cwd=cwd)
+                tested = subprocess.check_output([sys.executable, "-B", "scripts/audit.py", example], cwd=cwd, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
                 self.assertEqual(json.loads(tested)["已核材料对应申请分"], 70125)
+                result = subprocess.check_output(
+                    [sys.executable, "-B", "scripts/preflight.py", "--phone", "iphone",
+                     "--available", "file", "--item", "A=phone", "--item", "B=file"],
+                    cwd=cwd, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+                self.assertEqual(json.loads(result)["本人集中处理"], ["A"])
+                self.assertIn("windows.md", (cwd / "references/preflight.md").read_text(encoding="utf-8"))
                 md = (cwd / "SKILL.md").read_text(encoding="utf-8")
                 for key in ("description_zh", "description_en", "display_name", "display_name_en", "version", "author"):
                     self.assertEqual("\n" + key + ":" in md, wb)
