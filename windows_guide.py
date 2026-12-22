@@ -20,17 +20,23 @@ li::marker{color:#126858;font-weight:700}
 a{color:#006352;text-underline-offset:3px}
 a:hover{color:#843a10}
 a:focus-visible{outline:3px solid #bf5600;outline-offset:4px}
-nav{margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
-nav a{display:block;border:1px solid #b0cfc0;border-radius:13px;padding:14px 18px;text-decoration:none;background:#e0efe5}
-nav a:hover{border-color:#086352;background:#f6fff8;color:#075549}
-nav strong{font-size:1.14rem;display:block}
-nav span{float:right}
+nav{margin:24px 0 12px}
+.devices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.devices a{display:block;border:1px solid #b0cfc0;border-radius:13px;padding:14px 18px;text-decoration:none;background:#e0efe5}
+.devices a:hover{border-color:#086352;background:#f6fff8;color:#075549}
+.devices strong{font-size:1.2rem;display:block}
+.devices span{float:right}
+.shortcuts{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px;font-size:.92rem}
+.shortcuts a{padding:8px 0}
 .next{display:flex;flex-wrap:wrap;gap:7px 16px;padding-top:12px;border-top:1px solid #d2ded7;font-size:.92rem}
 .wide{overflow-x:auto}
 table{font-size:.93rem;border-collapse:collapse;width:100%;min-width:580px}
 th,td{border:1px solid #bfcec7;text-align:left;vertical-align:top;padding:8px}
 th{background:#e0efe5}td:first-child{width:8em;font-weight:650}
-@media(max-width:500px){nav{grid-template-columns:1fr 1fr}nav a{padding:12px}nav strong{font-size:1rem}nav span{display:none}}
+@media(max-width:740px){
+ .devices{grid-template-columns:1fr;gap:8px}.devices a{padding:10px 16px}
+ .devices strong{font-size:1.08rem}.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+}
 nav small{color:#395d53;font-size:.9rem}
 section{margin:16px 0;padding:clamp(16px,3.2vw,32px);background:#fff;border:1px solid #d2ded7;border-radius:14px;scroll-margin-top:12px}
 section:target{border-color:#0a6653;box-shadow:inset 4px 0 #0a6653}
@@ -62,22 +68,27 @@ def _inline(text):
     return INLINE.sub(markup, escape(text))
 
 
-ROUTES = [
-    ("start", "开始前", "先查权限和系统要求"),
-    ("A", "A · 安卓", "微软「手机连接」"),
-    ("B", "B · iPhone 或安卓", "华硕 GlideX"),
-    ("C", "C · 安卓进阶", "经 IT 许可使用 USB 调试"),
-    ("D", "D · 连接成功", "用手机计算器测试 AI"),
-    ("E", "E · 无法连接", "通过邮箱或文件夹继续"),
+DEVICES = [
+    ("A", "安卓", "微软「手机连接」"),
+    ("B", "iPhone", "华硕 GlideX（安卓也可试）"),
+    ("H", "鸿蒙", "华为多屏协同或传文件"),
+]
+SHORTCUTS = [
+    ("start", "开始前检查"),
+    ("C", "C · 安卓进阶"),
+    ("D", "D · 测试 AI 操作"),
+    ("E", "E · 不连手机继续"),
 ]
 
 
 def _navigation():
     cards = [
-        f'<a href="#{key}"><strong>{label} <span aria-hidden="true">↘</span></strong>'
-        f'<small>{caption}</small></a>' for key, label, caption in ROUTES
+        f'<a href="#{key}"><strong>{key} · {label} <span aria-hidden="true">↘</span></strong>'
+        f'<small>{caption}</small></a>' for key, label, caption in DEVICES
     ]
-    return '<nav aria-label="按设备和连接状态选择步骤">' + "".join(cards) + "</nav>"
+    links = [f'<a href="#{key}">{label}</a>' for key, label in SHORTCUTS]
+    return ('<nav aria-label="选择手机或步骤"><div class="devices">' + "".join(cards) +
+            '</div><div class="shortcuts">' + "".join(links) + '</div></nav>')
 
 
 def _block(lines):
@@ -132,7 +143,7 @@ def render(markdown: str) -> str:
         elif line.startswith("## "):
             if sections:
                 output.append('<div class="next">')
-                if sections[-1] in ("A", "B", "C"):
+                if sections[-1] in ("A", "B", "H", "C"):
                     output.append('<a href="#D">已连接，测试 AI</a><a href="#E">用现有文件继续</a>')
                 output.append('<a href="#top">回到顶部 ↑</a></div></section>')
             heading = line[3:].strip()
@@ -146,7 +157,7 @@ def render(markdown: str) -> str:
                     break
                 block.append(content)
             output.append(_block(block))
-    if sections != [key for key, _, _ in ROUTES]:
+    if sections != ["start", "A", "B", "H", "C", "D", "E"]:
         raise ValueError("请同步 Windows 指南标题和离线导航")
     output.append('</section><footer><span>AutoBaoXiao · Windows</span>'
                   '<a href="#top">回到顶部 ↑</a></footer></main></body></html>')
