@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SKILL = ROOT / "skills/auto-baoxiao"
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 NOTICE = "assets/disclaimer.txt"
 NOTICE_NAME = "00-免责声明.txt"
 GUIDES = "evidence learn ledger meals mobile rides session stay system tickets".split()
