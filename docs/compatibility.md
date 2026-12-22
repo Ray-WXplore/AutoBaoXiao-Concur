@@ -10,6 +10,15 @@
 
 不同产品的自动档、套餐、版本和权限不同。[OSWorld](https://arxiv.org/abs/2404.07972) 衡量通用电脑任务，可以辅助筛选。没有经过本项目成组验证的公开榜单分数能保证企业报销正确率。
 
+## Windows 试用范围
+
+[手机分步指南](../skills/auto-baoxiao/references/windows.md)提供安卓和 iPhone 两条入口。用[环境检查](../skills/auto-baoxiao/references/preflight.md)区分连接工具、桌面操作、浏览器和文件能力。未能控制窗口时，先走获准的文件和邮件。
+
+- WorkBuddy 可先验证[内置浏览器](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)。手机远程给电脑发任务与电脑点击手机是两个方向。
+- 千问办公可检查[浏览器连接器](https://docs.qwenwork.cn/features/connectors)。[桌面操控说明](https://docs.qwenwork.cn/desktop/computer-use)列出 macOS 要求，Windows 下不要预设可以直接操作镜像。
+- 支持区域和账号可查看 [Codex 桌面操作说明](https://learn.chatgpt.com/docs/computer-use)。Windows 桌面控制会占用前台，窗口需可见。锁屏或被单位策略限制时先停相关操作，等待本人恢复。不要更改安全设置来保持运行。
+- 除了浏览器能否读写，单独实测镜像读数、点击、滚动、输入、截图以及资料能否传到获准位置。手机不受支持时，按指南 E 节交接。如需反馈，只提供匿名复现步骤。
+
 ## 建议试用线
 
 仅将试题 TXT 或 exam.md 交给模型。离线测评网页含答案，只用于本地评分。默认候选须在 [十题](../benchmark/README.md) 得到至少 90 分且 Q03、Q05、Q08、Q09、Q10 全对。若出现错账，即使总分过线也需先补测该类。长期测试应更换数值、交易顺序和干扰项，保留未公开题。模型不通过时可改做材料归类，让用户复核金额，换模型后也要重测。单次通过不授予权限。
