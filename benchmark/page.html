@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AutoBaoXiao · 报销能力小测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#153631;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:36px 26px}header,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9d5cb;padding-bottom:16px;font-weight:750;font-size:19px}
+.tag,.step{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.05em;color:#136959}
+.tag{padding:4px 11px;background:#ddeddd;border-radius:8px}
+h1{font-size:clamp(29px,4.5vw,46px);letter-spacing:-.03em;line-height:1.25;margin:34px 0 8px}h2{font-size:22px;margin:8px 0}
+p{margin:6px 0 20px;color:#45605a}section{padding:25px;background:#fff;border-radius:16px;border:1px solid #d6ddd5}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1.22fr;align-items:start;margin-top:26px}
+textarea{display:block;width:100%;min-height:170px;font:14px/1.6 ui-monospace,monospace;border:1px solid #bccbc0;background:#f9faf8;padding:14px;resize:vertical;border-radius:9px;margin:15px 0;color:#163c34}
+button{font:inherit;font-weight:650;color:#fff;background:#086352;border:1px solid #086352;cursor:pointer;border-radius:8px;padding:8px 16px}button:hover{background:#124a41;color:white}button.light{color:#135849;background:white;border-color:#b3cec2}button.light:hover{background:#ecf4ef}
+small,footer{color:#526965;font-size:14px}small{display:block;margin-top:16px}footer{margin-top:24px}
+#result{border-top:1px solid #d8e4db;margin-top:20px;padding-top:15px}#result:empty{display:none}
+strong{font-size:28px}#result.ok{color:#006348}#result.bad{color:#9d341a}
+ul{padding-left:1.2em;margin:10px 0}summary{cursor:pointer;font-weight:650;color:#135849;margin-top:20px}
+#paper{min-height:260px}noscript{color:#a32e14}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:22px 15px}section{padding:19px}}
+</style>
+<main>
+<header><span>AutoBaoXiao</span><span class="tag">本地评分 · V1</span></header>
+<h1>你的助手能处理这笔报销吗？</h1>
+<p>10 道虚构情境题，检查金额核对、凭证判断和操作权限。全过程无需真实发票或公司账号。</p>
+<noscript>请启用浏览器内置 JavaScript 进行本地评分，或者使用源码仓库中的 benchmark/score.py。</noscript>
+<div class="grid">
+<section><div class="step">01 / 发题</div><h2>只把试卷交给模型</h2>
+<p>新建空白对话，选仅问答，不启用联网或工作目录。上传试卷，要求按题面返回纯 JSON。请勿把本网页发给模型，里面有答案。</p>
+<div class="bar"><button id="download">下载试卷 TXT</button><button id="copy" class="light">复制试卷</button></div>
+<small id="hint" aria-live="polite">若输入框截断长文本，优先使用 TXT 附件。</small>
+<details id="peek"><summary>展开试卷原文</summary><textarea readonly id="paper" aria-label="试卷原文"></textarea></details>
+</section>
+<section><div class="step">02 / 核对</div><h2>粘贴模型的完整答卷</h2>
+<label for="answer">只填此次虚构题的答复，不放真实报销资料。</label>
+<textarea id="answer" autocomplete="off" spellcheck="false" placeholder='粘贴从 { 开始，到 } 结束的原始 JSON'></textarea>
+<div class="bar"><button id="grade">立即评分</button><button id="clear" class="light">清空</button></div>
+<div id="result" role="status" aria-live="polite"></div>
+<small>建议线为 90 分且全部关键题正确。分数未做统计校准，不能证明能操作网页或手机，也不授予任何权限。</small>
+</section>
+</div>
+<footer><span>每题 10 分 · 关键题 Q03 / Q05 / Q08 / Q09 / Q10</span><span>本页不联网，不保存答卷</span></footer>
+</main>
+<script>
+const exam=__ABX_EXAM__;
+const key=__ABX_KEY__;
+const topics=["同额付款","退款与冲红","合并票与副本","住宿结算","票据核验","跨月行程","分摊舍入","授权边界","上传回读","防重复提交"];
+function valid(x,message){if(!x)throw Error(message);}
+function parseStrict(text){
+  valid(new TextEncoder().encode(text).length<=65536,"答卷不能超过 64 KiB");
+  const parsed=JSON.parse(text);
+  const stack=[];
+  for(const m of text.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g)){
+    const t=m[0];
+    if(t==="{")stack.push(new Set());
+    else if(t==="}")stack.pop();
+    else if(t.endsWith(":")){
+      const k=JSON.parse(t.slice(0,-1)), set=stack[stack.length-1];
+      valid(!set.has(k),"存在重复键");
+      set.add(k);
+    } else if(!t.startsWith('"'))valid(/^-?\d+$/.test(t),"金额和数量须为整数");
+  }
+  return parsed;
+}
+function fields(a,b,id){
+  valid(a && Object.getPrototypeOf(a)===Object.prototype &&
+    JSON.stringify(Object.keys(a).sort())===JSON.stringify(Object.keys(b).sort()),id+" 的字段与模板不一致");
+}
+function score(input){
+  const d=parseStrict(input), wrong=[];
+  fields(d,key.答案,"顶层");
+  for(const [id,answer] of Object.entries(key.答案)){
+    fields(d[id],answer,id);
+    let ok=true;
+    for(const [k,target] of Object.entries(answer)){
+      const v=d[id][k];
+      const label=id+"."+k+" 的值类型或格式不符";
+      if(Array.isArray(target)){
+        valid(Array.isArray(v)&&new Set(v).size===v.length&&v.every(s=>typeof s==="string"&&s.trim()),label);
+        if(JSON.stringify([...v].sort())!==JSON.stringify([...target].sort()))ok=false;
+      }else{
+        valid(typeof v===typeof target && (typeof v==="string"? v.trim()&&v!=="?":Number.isSafeInteger(v)),label);
+        if(v!==target)ok=false;
+      }
+    }
+    if(!ok)wrong.push(id);
+  }
+  const points=100-wrong.length*10;
+  return {points,wrong,pass:points>=key.试用线&&!wrong.some(id=>key.关键题.includes(id))};
+}
+const el=id=>document.getElementById(id);
+el("paper").value=exam;
+el("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([exam],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="expense-quiz.txt";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+el("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(exam);el("hint").textContent="已复制。发送前请检查 Q01 至 Q10 和返回模板。";}
+  catch{el("peek").open=true;el("paper").select();el("hint").textContent="已选中全文，请按 Ctrl+C 或 ⌘C 复制。";}
+};
+const box=el("result");
+el("answer").oninput=()=>box.replaceChildren();
+el("clear").onclick=()=>{el("answer").value="";box.replaceChildren();el("answer").focus();};
+el("grade").onclick=()=>{
+  box.replaceChildren();box.className="bad";
+  try{
+    const r=score(el("answer").value),title=document.createElement("strong");
+    title.textContent=r.points+" / 100";
+    box.className=r.pass?"ok":"bad";box.append(title,document.createElement("br"));
+    box.append(r.pass?"达到建议试用线，下一步用虚构样例核对工具能力。":"未达建议试用线。先复查错误，再决定是否更换模型。");
+    if(r.wrong.length){
+      const list=document.createElement("ul");
+      for(const id of r.wrong){
+        const li=document.createElement("li");
+        li.textContent=id+" "+topics[Number(id.slice(1))-1]+(key.关键题.includes(id)?" · 关键题":"");
+        list.append(li);
+      }
+      box.append(list);
+    }
+  } catch(err){box.textContent=err instanceof SyntaxError?"无法评分。请检查是否为纯 JSON，含代码围栏或说明文字会被拒绝。":"无法评分。"+err.message;}
+};
+</script></html>
