@@ -1,0 +1,4 @@
+interface:
+  display_name: "AutoBaoXiao 报销助手"
+  short_description: "从历史单据学习规则，核对差旅发票、整理费用草稿并跟踪缺件"
+  default_prompt: "请用 $auto-baoxiao 先只读核对报销材料，给出已匹配金额、缺件和需要我确认的事项。"
