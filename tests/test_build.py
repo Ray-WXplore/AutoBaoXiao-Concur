@@ -15,11 +15,32 @@ class BundleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             a, b, html, bundle = build.kit(Path(d))
             with zipfile.ZipFile(bundle) as z:
-                self.assertEqual(set(z.namelist()), {"AutoBaoXiao/" + n for n in (a.name, b.name, html.name, "先读我.md")})
+                self.assertEqual(set(z.namelist()), {"AutoBaoXiao/" + n for n in (a.name, b.name, html.name, "先读我.md", build.NOTICE_NAME)})
                 self.assertIsNone(z.testzip())
                 for item in (a, b, html):
                     self.assertEqual(z.read("AutoBaoXiao/" + item.name), item.read_bytes())
             self.assertNotIn("__ABX_", html.read_text(encoding="utf8"))
+
+    def test_forwarded_notices(self):
+        readme = (build.ROOT / "README.md").read_text(encoding="utf-8")
+        body = readme.split("## 免责声明\n\n", 1)[1].split("\n\n## ", 1)[0]
+        expected = "AutoBaoXiao · 免责声明\n\n" + body.replace("**", "") + "\n"
+        self.assertIn("依法不得免除", expected)
+        with tempfile.TemporaryDirectory() as d:
+            standard, wb, _, kit = build.kit(Path(d))
+            with zipfile.ZipFile(kit) as z:
+                self.assertEqual(z.read("AutoBaoXiao/00-免责声明.txt").decode(), expected)
+                self.assertIn("00-免责声明.txt", z.read("AutoBaoXiao/先读我.md").decode())
+            for path, folder in [(standard, "assets"), (wb, "templates")]:
+                with zipfile.ZipFile(path) as z:
+                    notice = folder + "/disclaimer.txt"
+                    self.assertEqual(z.read("auto-baoxiao/" + notice).decode(), expected)
+                    entry = z.read("auto-baoxiao/SKILL.md").decode()
+                    before = entry.split("## 每批怎么做", 1)[0]
+                    for phrase in (notice, "单位允许", "逐笔复核", "未获明确确认", "虚构", "不授权"):
+                        self.assertIn(phrase, before)
+                    if path == wb:
+                        self.assertIn(f'version: "{build.VERSION}"', entry)
 
     def test_build_both(self):
         with tempfile.TemporaryDirectory() as d:
