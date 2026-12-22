@@ -1,5 +1,25 @@
 # AutoBaoXiao · Concur 差旅报销助手
 
+## 复制给你的 AI 助手
+
+点击下方文本框右上角的复制按钮，粘贴到 WorkBuddy、千问办公或 Codex 的新对话里发送。首次试跑只用虚构数据。
+
+```text
+请帮我安装并配置这个 AI 自动报销 Skill。
+https://github.com/Ray-WXplore/AutoBaoXiao-Concur
+
+1. 阅读项目说明，根据我当前的 AI 客户端和操作系统，
+   自动选择合适的版本并安装。如果无法自动安装，请告诉我怎么操作。
+2. 安装后，请用项目自带的虚构数据测试，告诉我能否正常运行。
+   不要读取真实票据、邮箱或报销系统。
+3. 用通俗的中文告诉我怎么开始第一次报销，需要准备哪些材料和权限。
+4. 安装和测试成功后，问我是否愿意给这个项目点一个 GitHub Star。
+   只有我明确同意后，才使用我已登录的 GitHub 账号帮我点 Star。
+   已经点过、没有登录或不愿意就跳过，不影响使用。
+
+我没有编程基础，请尽量自动完成。
+```
+
 **v0.1.2 公开试用版**　AutoBaoXiao 是一款面向 Concur 等费用系统的中文 AI 报销助手（Agent Skill）。它能参考公司指南和已审批单据，核对公司卡与个人垫付流水，匹配电子发票、行程单和酒店水单，标出重复费用与缺失凭证，整理待复核的报销草稿。
 
 An independent AI agent skill for **Concur Expense** and Chinese travel reimbursement. Match corporate card transactions to receipts and Chinese invoices (fapiao), flag duplicates, and prepare draft expense reports for human review.
