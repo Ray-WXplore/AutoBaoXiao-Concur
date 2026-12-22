@@ -7,16 +7,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SKILL = ROOT / "skills/auto-baoxiao"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
+NOTICE = "assets/disclaimer.txt"
+NOTICE_NAME = "00-免责声明.txt"
 GUIDES = "evidence learn ledger meals mobile rides session stay system tickets".split()
-FILES = ["SKILL.md", "scripts/audit.py", "agents/openai.yaml",
+FILES = ["SKILL.md", NOTICE, "scripts/audit.py", "agents/openai.yaml",
          "assets/demo.json", "assets/blank.json", "assets/profile.json", "assets/resume.md"]
 FILES += ["references/" + i + ".md" for i in GUIDES]
-WB = """display_name: AutoBaoXiao 报销助手
+WB = f"""display_name: AutoBaoXiao 报销助手
 display_name_en: AutoBaoXiao Expense Assistant
 description_zh: 学习报销规则，核对发票和流水，整理差旅草稿及缺件清单。
 description_en: Match business receipts, reconcile expenses and review draft reports.
-version: "0.1.0"
+version: "{VERSION}"
 author: AutoBaoXiao
 """
 
@@ -89,6 +91,7 @@ def assessment(destination):
 
 
 def kit(destination):
+    notice = SKILL / NOTICE
     artifacts = [build(destination, mode) for mode in (False, True)]
     artifacts.append(assessment(destination))
     output = destination / ("AutoBaoXiao-trial-" + VERSION + ".zip")
@@ -98,8 +101,9 @@ def kit(destination):
     if intro.is_symlink() or not intro.resolve().is_relative_to(ROOT):
         raise ValueError("不接受说明文件链接")
     with zipfile.ZipFile(output, "w") as archive:
-        for path in [intro] + artifacts:
-            name = "先读我.md" if path == intro else path.name
+        labels = {notice: NOTICE_NAME, intro: "先读我.md"}
+        for path in [notice, intro] + artifacts:
+            name = labels.get(path, path.name)
             f = zipfile.ZipInfo("AutoBaoXiao/" + name)
             f.create_system = 3
             f.external_attr = 0o100644 << 16
