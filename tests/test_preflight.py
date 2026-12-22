@@ -24,6 +24,14 @@ class PreflightTest(unittest.TestCase):
         self.assertEqual(p.recommend('windows', 'none'), [])
         self.assertNotIn('scrcpy', str(p.recommend('windows', 'other')))
 
+    def test_harmonyos_distinct_from_android(self):
+        data = run('unknown', ['harmonyos', 'phone-link'])
+        self.assertEqual(data['手机类型'], 'harmonyos')
+        self.assertIn('多屏协同', data['候选连接方式'][0])
+        self.assertNotIn('scrcpy', str(data['候选连接方式']))
+        self.assertFalse(data['手机操作已验证'])
+        self.assertEqual(run('harmonyos', ['android'])['手机类型'], 'harmonyos')
+
     def test_view_only_or_interrupted(self):
         for test in ('unknown', 'view-only', 'failed'):
             data = run(test=test)
