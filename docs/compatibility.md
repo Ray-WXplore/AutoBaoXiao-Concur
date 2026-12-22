@@ -12,7 +12,7 @@
 
 ## Windows 试用范围
 
-[手机分步指南](../skills/auto-baoxiao/references/windows.md)提供安卓和 iPhone 两条入口。用[环境检查](../skills/auto-baoxiao/references/preflight.md)区分连接工具、桌面操作、浏览器和文件能力。未能控制窗口时，先走获准的文件和邮件。
+[手机分步指南](../skills/auto-baoxiao/references/windows.md)提供安卓、iPhone 和鸿蒙三条入口。用[环境检查](../skills/auto-baoxiao/references/preflight.md)区分连接工具、桌面操作、浏览器和文件能力。未能控制窗口时，先走获准的文件和邮件。
 
 - WorkBuddy 可先验证[内置浏览器](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Right-Sidebar)。手机远程给电脑发任务与电脑点击手机是两个方向。
 - 千问办公可检查[浏览器连接器](https://docs.qwenwork.cn/features/connectors)。[桌面操控说明](https://docs.qwenwork.cn/desktop/computer-use)列出 macOS 要求，Windows 下不要预设可以直接操作镜像。
