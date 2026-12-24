@@ -54,6 +54,43 @@ def split(total, weights):
     return result
 
 
+def page_ids(pages, label):
+    check(type(pages) is list and pages, label + " 需逐页列出附件代号")
+    check(len({key(p) for p in pages}) == len(pages), label + " 附件页重复")
+    return set(pages)
+
+
+def verify_details(row, label):
+    """Compare independent snapshots. Old ledgers without snapshots remain valid."""
+    read = row.get("readback", {})
+    if "expected" not in row:
+        check("observed" not in read, label + " 缺保存前的附件与字段清单")
+        return
+    plan = obj(row["expected"], "pages", "city invoice_status", label + " expected")
+    pages = page_ids(plan["pages"], label)
+    for field in ("city", "invoice_status"):
+        if field in plan:
+            string(plan[field], label + " " + field)
+    if row["state"] == "ready":
+        return
+    required = set(plan)
+    if row["personal"]:
+        required.add("personal")
+    if "items" in row:
+        required.add("remaining")
+    actual = obj(read.get("observed"), " ".join(sorted(required)), "personal remaining",
+                 label + " 回读 observed")
+    seen = page_ids(actual["pages"], label + " 回读")
+    check(pages == seen, f"{label} 附件页不符，缺 {sorted(pages-seen)}，多 {sorted(seen-pages)}")
+    for field, title in (("city", "购买城市"), ("invoice_status", "发票状态")):
+        if field in plan:
+            check(actual[field] == plan[field], label + " " + title + "回读不符")
+    if "personal" in actual:
+        check(cents(actual["personal"], label) == row["personal"], label + " 自费回读不符")
+    if "remaining" in actual:
+        check(cents(actual["remaining"], label) == 0, label + " 明细剩余未归零")
+
+
 def audit(data):
     obj(data, "version currency baseline documents rows", "prior_sources")
     check(type(data["version"]) is int and data["version"] == 1, "仅支持版本 1")
@@ -76,7 +113,7 @@ def audit(data):
     by_payer = {"card": 0, "employee": 0, "direct": 0}
     for row in data["rows"]:
         obj(row, "id source payer net state claim personal alloc",
-            "note evidence readback items", "row")
+            "note evidence readback items expected", "row")
         label = string(row["id"], "行号")
         k, s = key(label), key(row["source"])
         check(k not in ids and s not in sources, label + " 重复行或重复交易")
@@ -92,7 +129,8 @@ def audit(data):
         check(type(row["alloc"]) is dict, label + " alloc 应为对象")
         active = state in ("ready", "verified")
         if not active:
-            check(not (claim or own or row["alloc"] or "readback" in row or "items" in row), label + " 待核或排除项不得计入")
+            check(not (claim or own or row["alloc"] or "readback" in row or "items" in row
+                       or "expected" in row), label + " 待核或排除项不得计入")
             review.append([label, STATES[state], amount, string(row.get("note"), label + " 待办原因")])
         else:
             check(s not in prev, label + " 来源已在其他报告使用")
@@ -115,7 +153,7 @@ def audit(data):
                 used += n
             check(used == claim, label + " 凭证分配与申请不平")
             if state == "verified":
-                read = obj(row.get("readback"), "line claim docs fields attachments", where=label)
+                read = obj(row.get("readback"), "line claim docs fields attachments", "observed", label)
                 actual = key(read["line"])
                 check(actual not in saved, label + " 已回读行重复")
                 saved.add(actual)
@@ -125,6 +163,7 @@ def audit(data):
                       and sorted(read["docs"]) == sorted(row["alloc"]), label + " 保存回读未通过")
             else:
                 check("readback" not in row, label + " 回读不明先列待核")
+            verify_details(row, label)
             personal += own
             by_payer[row["payer"]] += claim
         totals[STATES[state]]["笔数"] += 1
