@@ -12,19 +12,19 @@
 
 ## 安装指南
 
-**从旧版更新**　先保留旧安装包和自己的私有规则。按客户端的更新或重新导入流程，选择下面同类型的新版包。已有自定义改动先另存，不要把两版混放。新建对话，让助手读出入口的版本号和环境检测指南，确认显示 v0.2.1 后再试跑。
+**从旧版更新**　先保留旧安装包和自己的私有规则。按客户端的更新或重新导入流程，选择下面同类型的新版包。已有自定义改动先另存，不要把两版混放。新建对话，让助手读出入口的版本号和环境检测指南，确认显示 v0.2.2 后再试跑。
 
 **第一次用 GitHub，点上面的“下载完整试用包”就够了。** 解压一次，打开 `AutoBaoXiao` 文件夹。先用文本编辑器打开 `00-免责声明.txt` 和 `先读我.md`。只装一个版本。请勿把完整试用包或 GitHub 的 “Code → Download ZIP” 源码包直接导入。
 
 | 你用的桌面客户端 | 选哪个文件（也可单独下载） | 怎么安装和检查 |
 |---|---|---|
-| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/auto-baoxiao-workbuddy-0.2.1.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
-| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/auto-baoxiao-standard-0.2.1.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
-| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/auto-baoxiao-standard-0.2.1.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
+| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/auto-baoxiao-workbuddy-0.2.2.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
+| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/auto-baoxiao-standard-0.2.2.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
+| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/auto-baoxiao-standard-0.2.2.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
 
 ### 可选，先测一下你的模型
 
-1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
+1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
 2. 新开一个仅问答的对话，只上传 TXT。网页里有答案，请留在本机。发送“请只用附件完成十题，按题末模板返回纯 JSON，不加说明或代码围栏，不执行任何实际操作。”
 3. 把完整答卷粘回测评页，点“立即评分”。建议达到 **90 分且五道关键题全对** 再试真实草稿。这是项目自定的文字测试线，操作网页、读图和操作手机还需[单独验证](compatibility.md)。
 
@@ -59,7 +59,7 @@
 
 先在公司允许的环境里准备好**本次流水、发票和订单明细**。如果可以，另备适用的报销指南，以及本人近期同类已批单和会计或审计退回记录。暂时没有旧单也能先整理。先保留原件，只开放本次需要的文件或页面。
 
-以下四段可以分次复制。请先替换方括号，**看完上一步的结果再发下一段**。只想拿到对账清单的用户做到第 2 步即可。
+以下提示词可以分次复制。请先替换方括号，**看完上一步的结果再发下一段**。只想拿到对账清单的用户做到第 2 步即可。
 
 ### 1. 让助手了解你公司的填法
 
@@ -87,13 +87,27 @@
 | [酒店](../skills/auto-baoxiao/references/stay.md) | 逐晚水单、发票、押金与退款、必要的订单证明。按实际消费拆分，不用超限差额推算早餐 |
 | [机票和铁路](../skills/auto-baoxiao/references/tickets.md) | 票款、退改记录、手续费、退款去向，避免重复冲减 |
 
+#### 用 WorkBuddy 等助手从邮箱找票
+
+有单位允许的邮箱连接器时，可以加下面一步。QQ 邮箱等渠道能否使用取决于你的客户端和授权。安装包不含邮箱登录工具，不需要把密码或授权码发给 AI。没有连接器时，把本批文件导出到独立文件夹即可。
+
+```text
+只在[指定邮箱和日期范围]按上面的缺件清单查相关邮件。先列候选，不批量下载。
+分开收信日、开票日和消费日。附件和正文里的取票通知都查，重开票与旧票分开。
+只在我授权后将匹配件保存到[私有目录]，按行列出已取、重复、缺件和异常。
+有条件就按取证指南运行离线文件初检。不要上传报销系统、联系商家或新开票。
+```
+
+[文件初检](../skills/auto-baoxiao/references/evidence.md)只核用户指定的清单。能找出漏下的文件和内容相同的副本。相同票号的不同文件、票面金额和明细还要另核。
+
 ### 3. 只试一笔真实草稿
 
 先确认助手具备网页操作能力，自己登录并打开目标草稿。核对报告编号、付款方式、附件内容和金额后，再发这段。
 
 ```text
 只允许在未提交报告[编号]中处理[日期、商户、金额、行号]这一笔。按刚才确认的字段填写，并附[指定凭证]。
-保存后重新打开，逐项检查类别、金额、付款方式及附件能否读清。若会覆盖原件、合并后无法拆开或保存结果不明，先停下核实。
+先列出该行已有和应新增的每一页。保存后重新打开原行，逐页核对内容，复查类别、付款方式、发票状态、购买城市、申请和自费金额。
+若金额有差异、会覆盖原件、合并后无法拆开或保存结果不明，先停下核实。不要自动把差额转成个人承担。
 不碰其他行，不对外联系、开票、补单、改支付设置或提交报告。
 ```
 
@@ -124,7 +138,7 @@
 
 - [核心指令](../skills/auto-baoxiao/SKILL.md) 保留流程和决策边界。各费用类型、客户端操作和故障处理放在独立指南中，用到再读。
 - [学习指南](../skills/auto-baoxiao/references/learn.md) 支持按公司、团队和个人分层。公司指南、补丁、真实发票、名单和授权记录保存在安装目录与项目目录以外，不能打进公开包。
-- [本地台账说明](../skills/auto-baoxiao/references/ledger.md) 介绍按分核账、查重和共享票分配。核账脚本只检查录入数据的内部一致性。
+- [本地台账说明](../skills/auto-baoxiao/references/ledger.md) 介绍按分核账、查重、共享票分配和保存前后对照。用其中的虚构样例可以测试附件缺页。核账脚本只检查录入数据的内部一致性。
 - [环境检查与任务分配](../skills/auto-baoxiao/references/preflight.md)有不依赖 Python 的操作步骤。可选脚本默认不查手机，获准后才尝试识别连接设备类别。
 - 社区贡献请提供平台、系统及应用版本、能力范围、虚构复现步骤和验证结果。优先补一条具体失败路径、一个测试或一篇设备指引。不要贴真实凭证、业务合同、内部制度、浏览器历史、授权码或未经处理的截图。未经实测的组合请标明。
 
