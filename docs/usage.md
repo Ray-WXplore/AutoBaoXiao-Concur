@@ -12,19 +12,19 @@
 
 ## 安装指南
 
-**从旧版更新**　先保留旧安装包和自己的私有规则。按客户端的更新或重新导入流程，选择下面同类型的新版包。已有自定义改动先另存，不要把两版混放。新建对话，让助手读出入口的版本号和环境检测指南，确认显示 v0.2.2 后再试跑。
+**从旧版更新**　先保留旧安装包和自己的私有规则。按客户端的更新或重新导入流程，选择下面同类型的新版包。已有自定义改动先另存，不要把两版混放。新建对话，让助手读出入口的版本号和环境检测指南，确认显示 v0.2.3 后再试跑。
 
 **第一次用 GitHub，点上面的“下载完整试用包”就够了。** 解压一次，打开 `AutoBaoXiao` 文件夹。先用文本编辑器打开 `00-免责声明.txt` 和 `先读我.md`。只装一个版本。请勿把完整试用包或 GitHub 的 “Code → Download ZIP” 源码包直接导入。
 
 | 你用的桌面客户端 | 选哪个文件（也可单独下载） | 怎么安装和检查 |
 |---|---|---|
-| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/auto-baoxiao-workbuddy-0.2.2.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
-| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/auto-baoxiao-standard-0.2.2.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
-| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/auto-baoxiao-standard-0.2.2.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
+| 腾讯 WorkBuddy | [文件名含 workbuddy 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.3/auto-baoxiao-workbuddy-0.2.3.zip) | 保留内层 ZIP。点“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选中该 ZIP。在“已安装”里搜索 AutoBaoXiao，确认已启用。[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
+| 千问办公 | [文件名含 standard 的 ZIP](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.3/auto-baoxiao-standard-0.2.3.zip) | 再解压这个 ZIP。在“扩展 → 技能 → 安装技能”导入 `SKILL.md` 和配套文件，保留子目录。也可把整个 `auto-baoxiao` 文件夹放进 `~/.qwenworkcn/skills/`。在新对话输入 `/` 查看。[官方说明](https://docs.qwenwork.cn/features/skills) |
+| Codex | [同一个标准包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.3/auto-baoxiao-standard-0.2.3.zip) | 解压，将完整的 `auto-baoxiao` 文件夹放到个人技能目录，使入口位于 `~/.agents/skills/auto-baoxiao/SKILL.md`。已有同名技能请先比对，避免重复安装或覆盖。重新打开对话检查。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
 
 ### 可选，先测一下你的模型
 
-1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
+1. 在完整试用包里双击 `AutoBaoXiao-quiz-1.html`，或[单独下载测评页](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.3/AutoBaoXiao-quiz-1.html)后在本机浏览器打开。点“下载试卷 TXT”。
 2. 新开一个仅问答的对话，只上传 TXT。网页里有答案，请留在本机。发送“请只用附件完成十题，按题末模板返回纯 JSON，不加说明或代码围栏，不执行任何实际操作。”
 3. 把完整答卷粘回测评页，点“立即评分”。建议达到 **90 分且五道关键题全对** 再试真实草稿。这是项目自定的文字测试线，操作网页、读图和操作手机还需[单独验证](compatibility.md)。
 
@@ -59,7 +59,29 @@
 
 先在公司允许的环境里准备好**本次流水、发票和订单明细**。如果可以，另备适用的报销指南，以及本人近期同类已批单和会计或审计退回记录。暂时没有旧单也能先整理。先保留原件，只开放本次需要的文件或页面。
 
-以下提示词可以分次复制。请先替换方括号，**看完上一步的结果再发下一段**。只想拿到对账清单的用户做到第 2 步即可。
+### 网页登录与 Chrome 连接
+
+打开 [Concur 网页版](https://www.concursolutions.com/nui/signin) 或公司指定入口。输入公司分配的登录名，点“下一步”。启用单点登录的单位，选公司 SSO 或按自动跳转提示本人验证。打开你要处理的草稿。不要把登录凭据发到对话里。
+
+若 Chrome 里已经登录，优先在支持该功能的桌面端用 `@Chrome` 选同一份 Chrome 个人资料下的目标标签。扩展连不上、且已允许桌面操作时，试试下面这句话。
+
+```text
+请用电脑操作直接查看我当前 Chrome 窗口里已打开的 Concur，先只读，告诉我报告状态和费用笔数。看不到就停在这一步，别改浏览器安全设置。
+```
+
+内置浏览器有独立的登录会话。若能读到报告但无法选择附件，请查[浏览器与文件选择框排障](../skills/auto-baoxiao/references/browser.md)。不需要打开开发者控制台。
+
+### 一次说清本批权限
+
+```text
+本批目标是[指定报告、费用范围和希望做到哪一步]。先列齐可预见的权限，一条消息里分组选，不要每做一笔就问。
+标出已经同意的、还需我选择的、需要本人登录的。每组写清对象、操作、范围和截止条件。未选的不做。
+先处理已获准的项目。若必须先盘点，查清后把新增缺口一次问完。不包含最终提交。
+```
+
+例如选 A 读草稿、B 查指定邮箱、C 改指定草稿。只选 A+B 时只给核对清单。详见[本批选择示例](../skills/auto-baoxiao/references/session.md)。登录、平台强制确认和新增敏感操作仍按实际要求处理。
+
+下面是不同阶段可选的提示词，替换方括号后按需使用。同一批已经授权的步骤不需要逐段重发。第一次试用可以只做到第 2 步。
 
 ### 1. 让助手了解你公司的填法
 
@@ -111,7 +133,7 @@
 不碰其他行，不对外联系、开票、补单、改支付设置或提交报告。
 ```
 
-复核这笔无误后，再按[授权清单](../skills/auto-baoxiao/references/session.md)明确下一批范围。可把查邮件、改草稿、申请开票、联系商户分开选。**确认收到发票、附件能打开、系统金额正确后，再由本人决定是否提交。**
+复核这笔无误后，已明确授权整批的可以继续同类行。若只授权这一笔，再集中确认下一批范围。**确认收到发票、附件能打开、系统金额正确后，再由本人决定是否提交。**
 
 ### 4. 中断后接着做
 
