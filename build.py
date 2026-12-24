@@ -9,12 +9,12 @@ from windows_guide import render
 
 ROOT = Path(__file__).resolve().parent
 SKILL = ROOT / "skills/auto-baoxiao"
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 WINDOWS_GUIDE = "Windows手机连接指南.html"
 NOTICE = "assets/disclaimer.txt"
 NOTICE_NAME = "00-免责声明.txt"
 GUIDES = "evidence learn ledger meals mobile preflight rides session stay system tickets windows".split()
-FILES = ["SKILL.md", NOTICE, "scripts/audit.py", "scripts/preflight.py", "agents/openai.yaml",
+FILES = ["SKILL.md", NOTICE, "scripts/audit.py", "scripts/check_files.py", "scripts/preflight.py", "agents/openai.yaml",
          "assets/demo.json", "assets/blank.json", "assets/profile.json", "assets/resume.md"]
 FILES += ["references/" + i + ".md" for i in GUIDES]
 WB = f"""display_name: AutoBaoXiao 报销助手
@@ -35,7 +35,7 @@ def payload(workbuddy=False):
         if workbuddy and rel.startswith("agents/"):
             continue
         value = path.read_text(encoding="utf-8")
-        if re.search(r'(/Users/|[A-Za-z]:\\Users\\|@[\w.-]+\.[a-zA-Z]{2,}|(?<!\d)\d{11,}(?!\d)|BEGIN PRIVATE KEY|TODO:)', value):
+        if re.search(r'(/Users/|(?<![A-Za-z])[A-Za-z]:[\\/]|@[\w.-]+\.[a-zA-Z]{2,}|(?<!\d)\d{11,}(?!\d)|BEGIN PRIVATE KEY|TODO:)', value):
             raise ValueError("需人工检查的标记 " + rel)
         if rel.endswith(".json"):
             json.loads(value)

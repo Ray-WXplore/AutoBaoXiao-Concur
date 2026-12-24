@@ -6,13 +6,13 @@
 
 ## 复制给你的 AI 助手
 
-**v0.2.1**　点下方文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。先用虚构数据试跑，无需连手机或登录公司系统。
+**v0.2.2**　点下方文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。先用虚构数据试跑，无需连手机或登录公司系统。
 
 ```text
-请帮我安装并试跑 AutoBaoXiao v0.2.1。
+请帮我安装并试跑 AutoBaoXiao v0.2.2。
 https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 
-从该仓库的 v0.2.1 发布页下载适合当前客户端的安装包，保留旧配置。
+从该仓库的 v0.2.2 发布页下载适合当前客户端的安装包，保留旧配置。
 用随包六笔虚构费用核账，告诉我结果和下一步。不要读取真实资料。
 若下载或安装受阻，先用“餐费 68 元，自费 8 元，缺订单明细”演示，
 明确说明未完成哪一步，再给我最短的手动步骤。
@@ -20,7 +20,7 @@ https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 安装和试跑成功后问我是否愿意点 Star，仅在我明确同意且已登录时操作。
 ```
 
-**AI 打不开链接？** [下载完整试用包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.1/AutoBaoXiao-trial-0.2.1.zip)，解压后先看 `先读我.md`。WorkBuddy 导入里面的 `workbuddy` 压缩包，Codex 和千问办公用 `standard` 包。[分步安装](docs/usage.md#安装指南)
+**AI 打不开链接？** [下载完整试用包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/AutoBaoXiao-trial-0.2.2.zip)，解压后先看 `先读我.md`。WorkBuddy 导入里面的 `workbuddy` 压缩包，Codex 和千问办公用 `standard` 包。[分步安装](docs/usage.md#安装指南)
 
 **试跑成功的标志**　AI 能读出 6 笔费用，拟申请 **701.25 元**，另有 41 元待核。[核对答案](docs/usage.md#试跑六笔虚构费用)
 
@@ -34,6 +34,7 @@ https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 
 ## 还有哪些事可以交给 AI？
 
+- **明明选了发票和行程单，为什么只传上去一张？** 让 AI 先[按清单找票](skills/auto-baoxiao/references/evidence.md)，保存后再[逐页核对](skills/auto-baoxiao/references/system.md)。页数刚好也要看内容，免得传了两遍发票，漏了行程单。
 - **外卖花了两百多，发票怎么只有几块钱？** 另一次，拿到的票只开了配送费。让 AI 对照[点餐明细](skills/auto-baoxiao/references/meals.md)，算出还缺多少餐费没开票。
 - **一张滴滴发票，Concur 里却有好几笔。** 让 AI 按[行程单](skills/auto-baoxiao/references/rides.md)逐笔匹配，看看哪趟漏了、哪趟已经报过。
 - **上次住酒店，财务让我补了个什么来着？** 让 AI 翻翻已审批的旧单，对照现行指南，列清[发票、水单和预订记录](skills/auto-baoxiao/references/stay.md)还缺哪样。
