@@ -13,6 +13,26 @@
 - verified 另填 readback，line 为“报告代号/行代号”，claim 为重开读到的申请分，docs 为实际核对过的凭证代号数组，fields、attachments 只有在字段及所有必需附件已核实后填 true。无法回读时归 pending 留下查重线索，不要直接新建一行。
 - pending 和 excluded 保留原流水，claim、personal 一律为 0，alloc 为空对象。note 写明原因及下一步。排除只表示本批不申请，不等于已删、已退款或还款完成。
 
+## 多页附件与关键字段复核
+
+新做多附件、有独立发票状态、购买城市或自费拆分的行，优先用这组扩展字段。旧台账不必补造记录。脚本只比较两组输入，不会打开 Concur、识别图片或替你填结果。
+
+1. 保存前，在 ready 行的 `expected` 记下最终应有的全部 `pages`，包括原有页。每页用独立、稳定的匿名代号，例 `TRIP-P2` 表示行程单第 2 页。按实际需要加 `invoice_status` 和 `city`，填写预期的完整选中值。不要只写总页数。
+2. 保存后退出并重开，按预览内容和真实选项**独立**写入 `readback.observed`，不能从 `expected` 复制。两边的页面代号须唯一且集合相同，字段逐项一致。脚本不比较页面顺序，如有顺序要求另核。若有自费，回读还需 `personal`。有 `items` 时还需 `remaining`，须为 0。金额仍为整数分。
+3. 已填写预期的 verified 行必须提供观察值。任一项未知或冲突时，保留差异及原操作记录在私有交接表，按 pending 规则暂不计入申请。不要删除预期来绕过检查。补充页只在 pages 中记录，不占发票金额。
+
+以下虚构对象可替换 demo 的 A 行进行离线演练。请在临时副本操作。删掉实际回读中的 `TRIP-P1`，即使附件标志仍为 true，核账也应中止。
+
+```json
+{
+  "id":"A", "source":"RIDE-1", "payer":"card", "net":6000, "claim":6000, "personal":0,
+  "state":"verified", "alloc":{"V-RIDE":6000}, "evidence":"模拟行程表第 2 行",
+  "expected":{"pages":["V-RIDE-P1","TRIP-P1"],"invoice_status":"发票","city":"示例市"},
+  "readback":{"line":"SIM/1","claim":6000,"docs":["V-RIDE"],"fields":true,"attachments":true,
+              "observed":{"pages":["V-RIDE-P1","TRIP-P1"],"invoice_status":"发票","city":"示例市"}}
+}
+```
+
 ## 运行与解释
 
 在技能目录执行。Python 3.9+ 标准库，无网络、无文件写入。Windows 若已配置 Python 启动器可把 python3 换成 py -3。
