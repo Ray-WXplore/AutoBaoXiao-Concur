@@ -6,13 +6,13 @@
 
 ## 复制给你的 AI 助手
 
-**v0.2.2**　点下方文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。先用虚构数据试跑，无需连手机或登录公司系统。
+**v0.2.3**　点下方文本框右上角复制，发给 Codex、WorkBuddy 或千问办公桌面端。先用虚构数据试跑，无需连手机或登录公司系统。
 
 ```text
-请帮我安装并试跑 AutoBaoXiao v0.2.2。
+请帮我安装并试跑 AutoBaoXiao v0.2.3。
 https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 
-从该仓库的 v0.2.2 发布页下载适合当前客户端的安装包，保留旧配置。
+从该仓库的 v0.2.3 发布页下载适合当前客户端的安装包，保留旧配置。
 用随包六笔虚构费用核账，告诉我结果和下一步。不要读取真实资料。
 若下载或安装受阻，先用“餐费 68 元，自费 8 元，缺订单明细”演示，
 明确说明未完成哪一步，再给我最短的手动步骤。
@@ -20,9 +20,11 @@ https://github.com/Ray-WXplore/AutoBaoXiao-Concur
 安装和试跑成功后问我是否愿意点 Star，仅在我明确同意且已登录时操作。
 ```
 
-**AI 打不开链接？** [下载完整试用包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.2/AutoBaoXiao-trial-0.2.2.zip)，解压后先看 `先读我.md`。WorkBuddy 导入里面的 `workbuddy` 压缩包，Codex 和千问办公用 `standard` 包。[分步安装](docs/usage.md#安装指南)
+**AI 打不开链接？** [下载完整试用包](https://github.com/Ray-WXplore/AutoBaoXiao-Concur/releases/download/v0.2.3/AutoBaoXiao-trial-0.2.3.zip)，解压后先看 `先读我.md`。WorkBuddy 导入里面的 `workbuddy` 压缩包，Codex 和千问办公用 `standard` 包。[分步安装](docs/usage.md#安装指南)
 
 **试跑成功的标志**　AI 能读出 6 笔费用，拟申请 **701.25 元**，另有 41 元待核。[核对答案](docs/usage.md#试跑六笔虚构费用)
+
+**准备做真实报销？** [登录 Concur 网页版](https://www.concursolutions.com/nui/signin) · [Codex 看不到已打开的 Chrome](skills/auto-baoxiao/references/browser.md) · [一次选好本批权限](skills/auto-baoxiao/references/session.md)
 
 ## 商家没联系上，美团倒是联系上了我
 
