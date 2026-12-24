@@ -14,6 +14,35 @@ import build
 
 
 class BundleTest(unittest.TestCase):
+    def test_public_profile_must_stay_blank(self):
+        rel = "assets/profile.json"
+        blank = json.loads((build.SKILL / rel).read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d, patch.object(build, "SKILL", Path(d)), \
+                patch.object(build, "FILES", [rel]):
+            path = Path(d) / rel
+            path.parent.mkdir()
+            for update in ({"rules": [{"topic": "sample"}]}, {"scope": dict(blank["scope"], entity="demo")},
+                           {"reviewed": "today"}, {"extra": "private"}):
+                path.write_text(json.dumps(dict(blank, **update)), encoding="utf-8")
+                for wb in (False, True):
+                    with self.subTest(update=update, wb=wb), self.assertRaisesRegex(ValueError, "空白规则模板"):
+                        build.payload(wb)
+
+    def test_login_and_scope_are_packaged(self):
+        login = "https://www.concursolutions.com/nui/signin"
+        for name in ("README.md", "docs/start.md", "docs/usage.md"):
+            self.assertIn("](" + login + ")", (build.ROOT / name).read_text(encoding="utf-8"))
+        for wb in (False, True):
+            files = build.payload(wb)
+            for page in ("SKILL.md", "references/browser.md", "references/system.md"):
+                self.assertIn("](" + login + ")", files[page])
+            for guide in ("browser", "session"):
+                ref = "references/" + guide + ".md"
+                self.assertIn(ref, files)
+                self.assertIn("@" + ref if wb else "](" + ref + ")", files["SKILL.md"])
+            profile = "templates/profile.json" if wb else "assets/profile.json"
+            self.assertEqual(json.loads(files[profile])["rules"], [])
+
     def test_private_windows_path_blocked(self):
         with tempfile.TemporaryDirectory() as d, patch.object(build, "SKILL", Path(d)), \
                 patch.object(build, "FILES", ["SKILL.md"]):
