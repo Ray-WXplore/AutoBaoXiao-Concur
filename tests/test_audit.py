@@ -79,6 +79,64 @@ class AuditTest(unittest.TestCase):
         self.rows[1].update(state="verified", readback=dict(self.rows[0]["readback"], claim=7325))
         self.rejected("已回读行重复")
 
+    def test_optional_page_check(self):
+        before = audit(self.data)
+        row = self.rows[0]
+        row["expected"] = {"pages": ["V-RIDE-P1", "TRIP-P1"], "city": "示例市", "invoice_status": "发票"}
+        self.rejected("observed")
+        seen = row["readback"]["observed"] = deepcopy(row["expected"])
+        seen["pages"].reverse()
+        self.assertEqual(audit(self.data), before)
+        for field, value, reason in [
+            ("pages", ["V-RIDE-P1"], "缺 .*TRIP-P1"),
+            ("pages", ["V-RIDE-P1", "OTHER-P1"], "附件页不符"),
+            ("pages", ["V-RIDE-P1", "TRIP-P1", "OTHER-P1"], "多 .*OTHER-P1"),
+            ("pages", ["V-RIDE-P1", "Ｖ-ride-P1"], "附件页重复"),
+            ("pages", "TRIP-P1", "逐页"),
+            ("pages", [], "逐页"),
+            ("city", "同名区", "购买城市"),
+            ("invoice_status", "没有发票", "发票状态"),
+            ("remaining", False, "整数分"),
+            ("personal", 1, "自费回读"),
+        ]:
+            with self.subTest(field=field, value=value):
+                saved = dict(seen)
+                seen[field] = value
+                self.rejected(reason)
+                seen.clear()
+                seen.update(saved)
+        del seen["city"]
+        self.rejected("缺字段.*city")
+        del row["expected"]
+        self.rejected("缺保存前")
+
+    def test_itemized_readback(self):
+        row = self.rows[3]
+        row["expected"] = {"pages": ["INN-1", "FOLIO-1", "FOLIO-2"]}
+        self.assertEqual(audit(self.data)["部分自费分"], 2600)
+        observed = deepcopy(row["expected"])
+        row.update(state="verified", readback=dict(line="SIM/4", claim=47500, docs=["V-INN"],
+                                                   fields=True, attachments=True, observed=observed))
+        self.rejected("缺字段.*personal")
+        observed.update(personal=2600)
+        self.rejected("缺字段.*remaining")
+        observed.update(remaining=1)
+        self.rejected("剩余未归零")
+        observed.update(remaining=0, personal=0)
+        self.rejected("自费回读")
+        observed.update(personal=2600)
+        self.assertEqual(audit(self.data)["分类"]["草稿已回读"]["申请分"], 53500)
+
+    def test_invalid_plan(self):
+        for plan in (None, {}, {"pages": ["A", "a"]}, {"pages": ["A"], "city": " "},
+                     {"pages": ["A"], "unexpected": 1}):
+            self.rows[1]["expected"] = plan
+            with self.subTest(plan=plan), self.assertRaises(ValueError):
+                audit(self.data)
+        del self.rows[1]["expected"]
+        self.rows[4]["expected"] = {"pages": ["A"]}
+        self.rejected("待核或排除")
+
     def test_no_inference(self):
         self.rows[1]["payer"] = "unknown"
         self.rejected("待确认")

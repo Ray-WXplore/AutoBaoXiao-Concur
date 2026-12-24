@@ -1,17 +1,30 @@
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build
 
 
 class BundleTest(unittest.TestCase):
+    def test_private_windows_path_blocked(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(build, "SKILL", Path(d)), \
+                patch.object(build, "FILES", ["SKILL.md"]):
+            test_file = Path(d) / "SKILL.md"
+            for sep in ("/", "\\"):
+                test_file.write_text("X:" + sep + "data" + sep + "receipt.pdf", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "人工检查"):
+                    build.payload()
+            test_file.write_text("https://example.org/", encoding="utf-8")
+            self.assertIn("SKILL.md", build.payload())
+
     def test_kit(self):
         with tempfile.TemporaryDirectory() as d:
             a, b, html, bundle = build.kit(Path(d))
@@ -61,6 +74,27 @@ class BundleTest(unittest.TestCase):
                 example = "templates/demo.json" if wb else "assets/demo.json"
                 tested = subprocess.check_output([sys.executable, "-B", "scripts/audit.py", example], cwd=cwd, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
                 self.assertEqual(json.loads(tested)["已核材料对应申请分"], 70125)
+                inventory = dest / "inventory.json"
+                inventory.write_text('{"F1":"missing.pdf"}', encoding="utf-8")
+                checked = subprocess.run([sys.executable, "-B", "scripts/check_files.py", str(inventory)],
+                                         cwd=cwd, capture_output=True, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+                self.assertEqual(checked.returncode, 2)
+                self.assertIn("F1", json.loads(checked.stdout)["待核"])
+                ledger = json.loads((cwd / example).read_text(encoding="utf-8"))
+                guide = (cwd / "references/ledger.md").read_text(encoding="utf-8")
+                row = json.loads(re.search(r"```json\n(.*?)\n```", guide, re.S)[1])
+                ledger["rows"][0] = row
+                test_file = dest / "example.json"
+                test_file.write_text(json.dumps(ledger), encoding="utf-8")
+                ok = subprocess.check_output([sys.executable, "-B", "scripts/audit.py", str(test_file)],
+                                             cwd=cwd, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+                self.assertEqual(json.loads(ok), json.loads(tested))
+                row["readback"]["observed"]["pages"].remove("TRIP-P1")
+                test_file.write_text(json.dumps(ledger), encoding="utf-8")
+                failed = subprocess.run([sys.executable, "-B", "scripts/audit.py", str(test_file)],
+                                        cwd=cwd, capture_output=True, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+                self.assertEqual(failed.returncode, 2)
+                self.assertIn("TRIP-P1", failed.stderr.decode("utf-8"))
                 result = subprocess.check_output(
                     [sys.executable, "-B", "scripts/preflight.py", "--phone", "iphone",
                      "--available", "file", "--item", "A=phone", "--item", "B=file"],
